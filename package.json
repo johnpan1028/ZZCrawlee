@@ -1,0 +1,22 @@
+{
+  "name": "zzcrawlee",
+  "version": "1.0.0",
+  "description": "Personal local crawling toolkit powered by Crawlee.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "crawl": "node src/index.js",
+    "lint": "node --check src/index.js && node --check src/cli.js && node --check src/config.js && node --check src/crawl.js",
+    "test": "npm run lint"
+  },
+  "keywords": [
+    "crawlee",
+    "crawler",
+    "scraper"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "crawlee": "^3.8.3"
+  }
+}
