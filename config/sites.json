@@ -1,0 +1,87 @@
+{
+  "storageDir": "data",
+  "default": {
+    "maxRequestsPerCrawl": 40,
+    "maxConcurrency": 4,
+    "requestDelayMs": 250,
+    "titleSelector": "title"
+  },
+  "sites": [
+    {
+      "name": "Quotes to Scrape",
+      "slug": "quotes",
+      "startUrls": [
+        "https://quotes.toscrape.com/"
+      ],
+      "linkPatterns": [
+        "https://quotes.toscrape.com/*"
+      ],
+      "maxDepth": 1,
+      "fields": [
+        {
+          "name": "quotes",
+          "selector": ".quote .text",
+          "many": true
+        },
+        {
+          "name": "authors",
+          "selector": ".quote .author",
+          "many": true
+        },
+        {
+          "name": "tags",
+          "selector": ".quote .tags .tag",
+          "many": true
+        }
+      ],
+      "contentSelectors": [
+        ".quote .text"
+      ],
+      "maxRequestsPerCrawl": 20,
+      "maxConcurrency": 2,
+      "requestDelayMs": 200
+    },
+    {
+      "name": "Books to Scrape",
+      "slug": "books",
+      "startUrls": [
+        "https://books.toscrape.com/"
+      ],
+      "linkPatterns": [
+        "https://books.toscrape.com/catalogue/*"
+      ],
+      "linkSelector": "article.product_pod h3 a",
+      "maxDepth": 1,
+      "fields": [
+        {
+          "name": "title",
+          "selector": ".product_main h1"
+        },
+        {
+          "name": "price",
+          "selector": ".product_main .price_color"
+        },
+        {
+          "name": "availability",
+          "selector": ".product_main .availability"
+        },
+        {
+          "name": "category",
+          "selector": "ul.breadcrumb li:nth-child(3) a"
+        },
+        {
+          "name": "ratingClass",
+          "selector": ".product_main .star-rating",
+          "attribute": "class"
+        }
+      ],
+      "contentSelectors": [
+        ".product_page .product_description ~ p"
+      ],
+      "maxRequestsPerCrawl": 15,
+      "maxConcurrency": 1,
+      "requestDelayMs": 300,
+      "userAgent": "ZZCrawlee/1.0 (+https://github.com/johnpan1028/ZZCrawlee)"
+    }
+  ]
+}
